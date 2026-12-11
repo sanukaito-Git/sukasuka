@@ -1,0 +1,86 @@
+
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f1fb">
+  <title>My ToDo</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="app-title-wrap">
+        <span class="app-icon" aria-hidden="true"><span class="notebook-lines"></span></span>
+        <div>
+          <p class="eyebrow">MY DAILY PLANNER</p>
+          <h1>My ToDo</h1>
+        </div>
+      </div>
+      <p class="header-date" id="today-label"></p>
+    </header>
+
+    <section class="todo-panel" aria-labelledby="todo-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">YOUR TASKS</p>
+          <h2 id="todo-heading">学校 ToDoリスト</h2>
+        </div>
+        <span class="task-count" id="task-count">0件</span>
+      </div>
+
+      <nav class="category-tabs" aria-label="ToDoのカテゴリ">
+        <button class="category-tab active" type="button" data-category="school" aria-pressed="true">学校</button>
+        <button class="category-tab" type="button" data-category="club" aria-pressed="false">部活</button>
+        <button class="category-tab" type="button" data-category="other" aria-pressed="false">その他</button>
+      </nav>
+
+      <form id="todo-form" class="todo-form">
+        <label for="todo-input">やること</label>
+        <input id="todo-input" class="task-input" type="text" maxlength="100" placeholder="例：数学の課題を終わらせる" required>
+
+        <div class="task-options">
+          <div class="option-field">
+            <label for="genre-select">ジャンル</label>
+            <select id="genre-select"></select>
+          </div>
+          <div class="option-field">
+            <label for="todo-date">日付</label>
+            <input id="todo-date" type="date" required>
+          </div>
+        </div>
+
+        <button class="add-button" type="submit">ToDoを追加</button>
+      </form>
+
+      <div class="list-heading-row">
+        <h3 id="list-caption">すべてのToDo</h3>
+        <button id="show-all-button" class="show-all-button" type="button">すべて表示</button>
+      </div>
+      <ul id="todo-list" class="todo-list" aria-live="polite"></ul>
+      <p id="empty-message" class="empty-message">ToDoはありません。新しい予定を追加しましょう。</p>
+    </section>
+
+    <section class="calendar-panel" aria-labelledby="calendar-heading">
+      <div class="calendar-heading-row">
+        <div>
+          <p class="eyebrow">YOUR SCHEDULE</p>
+          <h2 id="calendar-heading">カレンダー</h2>
+        </div>
+        <div class="calendar-controls">
+          <button id="prev-month" class="month-button" type="button" aria-label="前の月">‹</button>
+          <span id="month-label" class="month-label"></span>
+          <button id="next-month" class="month-button" type="button" aria-label="次の月">›</button>
+        </div>
+      </div>
+      <div class="calendar-grid" id="calendar-grid" aria-label="月間カレンダー"></div>
+      <p class="calendar-note">● はToDoがある日です。日付を押すと、その日のToDoを表示します。</p>
+      <p id="selected-date-label" class="selected-date-label">現在：すべてのToDoを表示中</p>
+    </section>
+
+    <footer>ToDoデータは、このブラウザに保存されます。</footer>
+  </main>
+</body>
+</html>
